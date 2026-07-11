@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-amber-glow: #ff9f1c;
+  --color-amber-glow-100: #382100;
+  --color-amber-glow-200: #704100;
+  --color-amber-glow-300: #a86200;
+  --color-amber-glow-400: #e08300;
+  --color-amber-glow-500: #ff9f1c;
+  --color-amber-glow-600: #ffb347;
+  --color-amber-glow-700: #ffc675;
+  --color-amber-glow-800: #ffd9a3;
+  --color-amber-glow-900: #ffecd1;
+
+  --color-honey-bronze: #ffbf69;
+  --color-honey-bronze-100: #482900;
+  --color-honey-bronze-200: #915200;
+  --color-honey-bronze-300: #d97b00;
+  --color-honey-bronze-400: #ffa023;
+  --color-honey-bronze-500: #ffbf69;
+  --color-honey-bronze-600: #ffcc89;
+  --color-honey-bronze-700: #ffd9a6;
+  --color-honey-bronze-800: #ffe5c4;
+  --color-honey-bronze-900: #fff2e1;
+
+  --color-frozen-water: #cbf3f0;
+  --color-frozen-water-100: #114844;
+  --color-frozen-water-200: #229088;
+  --color-frozen-water-300: #3ad1c7;
+  --color-frozen-water-400: #81e2db;
+  --color-frozen-water-500: #cbf3f0;
+  --color-frozen-water-600: #d4f5f3;
+  --color-frozen-water-700: #dff7f6;
+  --color-frozen-water-800: #eafaf9;
+  --color-frozen-water-900: #f4fcfc;
+
+  --color-light-sea-green: #2ec4b6;
+  --color-light-sea-green-100: #092724;
+  --color-light-sea-green-200: #124e48;
+  --color-light-sea-green-300: #1b746c;
+  --color-light-sea-green-400: #249b8f;
+  --color-light-sea-green-500: #2ec4b6;
+  --color-light-sea-green-600: #50d6c9;
+  --color-light-sea-green-700: #7ce0d6;
+  --color-light-sea-green-800: #a7eae4;
+  --color-light-sea-green-900: #d3f5f1;
+
+  --color-surface-dark: #0b1120;
+  --color-surface: #0f172a;
+  --color-surface-light: #1e293b;
+  --color-surface-lighter: #334155;
+}
+
+/* Base */
+body {
+  @apply bg-surface text-gray-100 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-surface-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-lighter rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-amber-glow/50;
+}
+
+/* Animations */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 159, 28, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(255, 159, 28, 0.3); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}

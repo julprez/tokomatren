@@ -1,0 +1,19 @@
+# Cloudflare Pages - Configuración
+# Docs: https://developers.cloudflare.com/pages/
+
+name = "tokomatren"
+
+[build]
+command = "npm run build"
+publish = "dist"
+
+[env.production]
+# Descomenta y ajusta cuando tengas tu dominio de FreeDomain:
+# routes = [
+#   { pattern = "tokomatren.us.kg/*", zone_id = "<TU_ZONE_ID>", custom_domain = true }
+# ]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
